@@ -1,0 +1,53 @@
+{
+  "baseUrl": "${FLOWSHOT_BASE_URL:-http://localhost:3000}",
+  "outDir": "./screenshots",
+  "viewports": ["desktop", "mobile"],
+  "scale": 2,
+  "theme": "light",
+  "frame": "window",
+  "reducedMotion": true,
+  "hide": [".cookie-banner"],
+  "gallery": true,
+  "timeout": 15000,
+  "groups": {
+    "client": [
+      { "action": "goto", "url": "/" },
+      { "action": "wait", "ms": 300 },
+      { "action": "screenshot", "name": "case-1-homepage", "fullPage": true },
+      { "action": "click", "selector": "a[href='/pricing']" },
+      { "action": "waitForUrl", "pattern": "**/pricing**" },
+      { "action": "scroll", "selector": "#faq" },
+      {
+        "action": "screenshot",
+        "name": "case-2-pricing-faq",
+        "selector": "#faq",
+        "frame": "card",
+        "highlight": { "selector": "#faq-cta", "color": "#3F55CE" }
+      }
+    ],
+    "admin-login": {
+      "saveStorage": "admin-session",
+      "steps": [
+        { "action": "goto", "url": "/admin/login" },
+        { "action": "fill", "selector": "input[name='email']", "value": "${ADMIN_EMAIL:-admin@example.com}" },
+        { "action": "fill", "selector": "input[name='password']", "value": "${ADMIN_PASSWORD}" },
+        { "action": "click", "selector": "button[type='submit']" },
+        { "action": "waitForUrl", "pattern": "**/admin/dashboard**" }
+      ]
+    },
+    "admin-dashboard": {
+      "useStorage": "admin-session",
+      "steps": [
+        { "action": "goto", "url": "/admin/dashboard" },
+        { "action": "wait", "selector": "[data-testid='metrics-grid']" },
+        { "action": "select", "selector": "select[name='range']", "value": "30d" },
+        {
+          "action": "screenshot",
+          "name": "case-1-dashboard",
+          "blur": [".customer-email"],
+          "fullPage": false
+        }
+      ]
+    }
+  }
+}

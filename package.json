@@ -1,0 +1,48 @@
+{
+  "name": "flowshot-cli",
+  "version": "0.1.0",
+  "description": "Lightweight Node.js CLI for automating multi-step web flows, retina showcase screenshots, WebM demo videos, WebP conversion, and zero-dep visual diffs using your installed Chromium browser.",
+  "author": "lhycerie",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lhycerie/flowshot-cli.git"
+  },
+  "homepage": "https://github.com/lhycerie/flowshot-cli#readme",
+  "bugs": {
+    "url": "https://github.com/lhycerie/flowshot-cli/issues"
+  },
+  "bin": {
+    "flowshot": "./bin/flowshot.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "flowshot.config.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "cli",
+    "screenshots",
+    "playwright",
+    "automation",
+    "retina",
+    "chromium",
+    "webp",
+    "webm",
+    "visual-diff",
+    "visual-regression",
+    "documentation"
+  ],
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}
